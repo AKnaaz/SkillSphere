@@ -1,10 +1,29 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import logo from "../../assets/logo...jpg"
+import { IoMoonOutline } from "react-icons/io5";
+import { MdOutlineWbSunny } from "react-icons/md";
 
 const Navbar = () => {
+
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    if (darkMode) {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
+  }, [darkMode]);
+
+  const toggleTheme = () => {
+    setDarkMode(!darkMode);
+  };
+
   return (
-    <div className="navbar bg-black shadow-sm">
+    <div className="navbar shadow-sm" 
+    style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
+    >
   <div className="navbar-start">
     <div className="dropdown">
       <div tabIndex={0} role="button" className="btn btn-ghost text-white lg:hidden">
@@ -20,18 +39,22 @@ const Navbar = () => {
       </ul>
     </div>
     <img className='w-10' src={logo} alt="" />
-    <h1 className="app text-xl text-white">SkillSphere</h1>
+    <h1 className="app text-xl">SkillSphere</h1>
   </div>
   <div className="navbar-center hidden lg:flex">
-    <ul className="menu menu-horizontal px-1 flex gap-4 text-white">
+    <ul className="menu menu-horizontal px-1 flex gap-4">
       <NavLink to="/" className={({isActive}) => isActive? 'underline underline-offset-8 font-bold' : ''}><a>Home</a></NavLink>
       <NavLink to="/addTasks" className={({isActive}) => isActive? 'underline underline-offset-8 font-bold' : ''}><a>Add Tasks</a></NavLink>
       <NavLink to="/browser" className={({isActive}) => isActive? 'underline underline-offset-8 font-bold' : ''}><a>Browse Tasks</a></NavLink>
       <NavLink to="/post" className={({isActive}) => isActive? 'underline underline-offset-8 font-bold' : ''}><a>My Posted Tasks</a></NavLink>
     </ul>
   </div>
-  <div className="navbar-end">
-    <Link><a className="btn bg-purple-500 text-white">Login</a></Link>
+  <div className="navbar-end gap-2">
+    <button onClick={toggleTheme} className='mr-3'>
+      {darkMode ? <MdOutlineWbSunny size={25}/> : <IoMoonOutline size={25}/>}
+    </button>
+    <Link to="/login"><a className="btn bg-purple-700 text-white">Login</a></Link>
+    <Link to="/signup"><a className="btn bg-purple-700 text-white">Sign Up</a></Link>
   </div>
 </div>
   );

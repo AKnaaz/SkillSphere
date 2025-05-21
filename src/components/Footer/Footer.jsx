@@ -8,7 +8,9 @@ import { FaYoutube } from "react-icons/fa";
 
 const Footer = () => {
     return (
-        <footer className="footer sm:footer-horizontal bg-black text-white p-10">
+        <footer className="footer sm:footer-horizontal bg-black p-10"
+        style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
+        >
   <div className='flex items-center gap-0'>
     <img className='w-10' src={footerLogo} alt="" />
     <h1 className="app text-xl">SkillSphere</h1>
