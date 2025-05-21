@@ -10,7 +10,7 @@ const Error = () => {
     return (
         <div className='py-28 px-10 w-1/3 mx-auto '>
             <Helmet>
-                <title>Freelance - Error</title>
+                <title> - Error</title>
             </Helmet>
             <div className="shadow-md py-5">
             <figure>
