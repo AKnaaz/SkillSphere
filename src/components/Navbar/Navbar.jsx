@@ -4,18 +4,28 @@ import logo from "../../assets/logo...jpg"
 import { IoMoonOutline } from "react-icons/io5";
 import { MdOutlineWbSunny } from "react-icons/md";
 import { AuthContext } from '../../provider/AuthProvider';
+import Swal from 'sweetalert2';
 
 const Navbar = () => {
 
   const [darkMode, setDarkMode] = useState(false);
   const {user, logOut} = use(AuthContext)
+  console.log(user)
 
   const handleLogOut = () => {
     console.log("plz")
     logOut().then(() => {
-  alert("success")
+  Swal.fire({
+          icon: 'success',
+          title: 'Logout Successful',
+          text: 'You have been logged out.',
+        });
 }).catch((error) => {
-  console.log(error)
+  Swal.fire({
+          icon: 'error',
+          title: 'Logout Failed',
+          text: error.message,
+        });
 });
   }
 

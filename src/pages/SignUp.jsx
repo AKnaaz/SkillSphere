@@ -7,7 +7,7 @@ import Swal from 'sweetalert2';
 
 const SignUp = () => {
 
-  const {createUser, setUser} = use(AuthContext)
+  const {createUser, setUser, updateUser} = use(AuthContext)
   const navigate = useNavigate();
 
   const auth = getAuth();
@@ -19,14 +19,14 @@ const SignUp = () => {
 
         Swal.fire({
         icon: 'success',
-        title: 'Login Successful',
+        title: 'sign Up Successful',
         text: `Welcome, ${result.user.displayName}!`,
         confirmButtonColor: '#3085d6'
       });
         }).catch((error) => {
             Swal.fire({
                     icon: 'error',
-                    title: 'Login Failed',
+                    title: 'Sign Up Failed',
                     text: error.message,
                     confirmButtonColor: '#d33'
                   });
@@ -64,13 +64,24 @@ const SignUp = () => {
     createUser(email, password)
     .then((result) => {
       const user = result.user
-      setUser(user)
-      navigate("/")
+      updateUser({displayName: name, photoURL: photo}).then(() => {
+        setUser({...user, displayName: name, photoURL: photo})
+        navigate("/")
+      })
+      .catch((error) => {
+                // console.log(error);
+                setUser(user);
+            });
     })
     .catch((error) => {
     const errorCode = error.code;
     const errorMessage = error.message;
-    alert(errorCode, errorMessage)
+    
+    Swal.fire({
+        icon: 'error',
+        title: 'Sign Up Failed',
+        text: errorMessage, errorCode,
+    });
   });
   }
     return (
