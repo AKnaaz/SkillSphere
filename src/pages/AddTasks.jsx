@@ -4,8 +4,15 @@ import { FaArrowLeftLong } from 'react-icons/fa6';
 import { Link } from 'react-router';
 
 const AddTasks = () => {
+  const {user} = use(AuthContext);
 
-    const {user} = use(AuthContext);
+  const handleAddTask = (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+    const addData = Object.fromEntries(formData.entries());
+    console.log(addData)
+  }
 
     return (
         <div className='w-1/2 mx-auto m-10 p-2 pb-4 shadow-2xl'
@@ -18,10 +25,11 @@ const AddTasks = () => {
                 <p className='text-sm text-gray-500'>Stay organized and boost your productivity. Add your tasks here and manage your to-do list effortlessly.</p>
             </div>
 
-            <form className="grid grid-cols-1 gap-5">
+            <form onSubmit={handleAddTask} className="grid grid-cols-1 gap-5">
           
           <label className="label">Task Title</label>
           <input
+            name='title'
             type="text"
             placeholder="Task Title"
             className="input input-bordered w-full"
@@ -31,7 +39,7 @@ const AddTasks = () => {
           />
 
           <label className="label">Category</label>
-          <select className="select select-bordered w-full" required
+          <select name='category' className="select select-bordered w-full" required
           style={{backgroundColor: 'var(--input-bg)', color: 'var(--input-text)',
           }}
           >
@@ -44,6 +52,7 @@ const AddTasks = () => {
 
           <label className="label">Description</label>
           <textarea
+            name='description'
             placeholder="Description (what needs to be done)"
             className="textarea textarea-bordered w-full"
             rows={4}
@@ -54,6 +63,7 @@ const AddTasks = () => {
 
           <label className="label">Deadline</label>
           <input
+            name='deadline'
             type="date"
             className="input input-bordered w-full"
             required
@@ -63,6 +73,7 @@ const AddTasks = () => {
 
           <label className="label">Budget</label>
           <input
+            name='budget'
             type="number"
             placeholder="Budget"
             className="input input-bordered w-full"
@@ -71,9 +82,9 @@ const AddTasks = () => {
           }}
           />
 
-          <label className="label">
-            Email</label>
+          <label className="label">Email</label>
           <input
+            name='email'
             type="email"
             value={user?.email || ""}
             readOnly
@@ -84,6 +95,7 @@ const AddTasks = () => {
 
           <label className='label'>Name</label>
           <input
+            name='name'
             type="text"
             value={user?.displayName || ""}
             readOnly
