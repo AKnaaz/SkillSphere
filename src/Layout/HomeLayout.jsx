@@ -9,7 +9,7 @@ const HomeLayout = () => {
     return (
         <div> 
             <Navbar></Navbar>
-            <main>
+            <main className='min-h-screen'>
                 {state == "loading" ? <Loading></Loading> : <Outlet></Outlet>}
             </main>
             <Footer></Footer>
