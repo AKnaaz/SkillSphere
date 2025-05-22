@@ -8,6 +8,7 @@ import PostedTasks from "../pages/PostedTasks";
 import TasksDetails from "../pages/TasksDetails";
 import Login from "../pages/Login";
 import SignUp from "../pages/SignUp";
+import PrivateRoute from "../provider/PrivateRoute";
 
 const router = createBrowserRouter([
   {
@@ -21,7 +22,11 @@ const router = createBrowserRouter([
       },
       {
         path: "/addTasks",
-        element: <AddTasks></AddTasks>
+        element: (
+          <PrivateRoute>
+            <AddTasks></AddTasks>
+          </PrivateRoute>
+        )
       },
       {
         path: "/browser",
@@ -29,7 +34,11 @@ const router = createBrowserRouter([
       },
       {
         path: "/post",
-        element: <PostedTasks></PostedTasks>
+        element: (
+          <PrivateRoute>
+            <PostedTasks></PostedTasks>
+          </PrivateRoute>
+        )
       },
       {
         path: "/taskDetails",

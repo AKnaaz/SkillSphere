@@ -1,12 +1,23 @@
-import React, { useEffect, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import logo from "../../assets/logo...jpg"
 import { IoMoonOutline } from "react-icons/io5";
 import { MdOutlineWbSunny } from "react-icons/md";
+import { AuthContext } from '../../provider/AuthProvider';
 
 const Navbar = () => {
 
   const [darkMode, setDarkMode] = useState(false);
+  const {user, logOut} = use(AuthContext)
+
+  const handleLogOut = () => {
+    console.log("plz")
+    logOut().then(() => {
+  alert("success")
+}).catch((error) => {
+  console.log(error)
+});
+  }
 
   useEffect(() => {
     if (darkMode) {
@@ -49,13 +60,42 @@ const Navbar = () => {
       <NavLink to="/post" className={({isActive}) => isActive? 'underline underline-offset-8 font-bold' : ''}><a>My Posted Tasks</a></NavLink>
     </ul>
   </div>
-  <div className="navbar-end gap-2">
+ 
+    <div className="navbar-end">
+        
     <button onClick={toggleTheme} className='mr-3'>
       {darkMode ? <MdOutlineWbSunny size={25}/> : <IoMoonOutline size={25}/>}
     </button>
-    <Link to="/login"><a className="btn bg-purple-700 text-white">Login</a></Link>
-    <Link to="/signup"><a className="btn bg-purple-700 text-white">Sign Up</a></Link>
-  </div>
+
+    {
+  user ? (
+    <div className="flex items-center gap-3">
+
+        <div className="relative group mr-2">
+      <img
+        className="w-10 h-10 rounded-full cursor-pointer"
+        src={user.photoURL || ""}
+        alt="User"
+      />
+      <span className="absolute top-5 left-1/2 -translate-x-1/2 bg-white text-black text-xs rounded-md px-2 py-1 opacity-0 group-hover:opacity-100 transition-all duration-200 z-50 whitespace-nowrap">
+        {user.displayName}
+      </span>
+    </div>
+
+    <button onClick={handleLogOut} className="btn bg-purple-700 text-white">Logout</button>
+
+    </div>
+  ) : (
+    <div className="flex items-center gap-3">
+      <Link to="/login" className="btn bg-purple-700 text-white">Login</Link>
+      <Link to="/signup" className="btn bg-purple-700 text-white">Sign Up</Link>
+    </div>
+  )
+}
+    </div>
+
+
+ 
 </div>
   );
 };

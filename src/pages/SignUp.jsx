@@ -1,10 +1,37 @@
+import { getAuth, GoogleAuthProvider, signInWithPopup } from 'firebase/auth';
 import { AuthContext } from '../provider/AuthProvider';
 import React, { use } from 'react';
-import { Link } from 'react-router';
+import { FaGoogle } from 'react-icons/fa6';
+import { Link, useNavigate } from 'react-router';
+import Swal from 'sweetalert2';
 
 const SignUp = () => {
 
   const {createUser, setUser} = use(AuthContext)
+  const navigate = useNavigate();
+
+  const auth = getAuth();
+    const provider = new GoogleAuthProvider();
+
+    const handleGoogle = () => {
+        signInWithPopup(auth, provider ).then((result) => {
+            setUser(result.user)
+
+        Swal.fire({
+        icon: 'success',
+        title: 'Login Successful',
+        text: `Welcome, ${result.user.displayName}!`,
+        confirmButtonColor: '#3085d6'
+      });
+        }).catch((error) => {
+            Swal.fire({
+                    icon: 'error',
+                    title: 'Login Failed',
+                    text: error.message,
+                    confirmButtonColor: '#d33'
+                  });
+        })
+    }
 
   const handleSignUp = (e) => {
     e.preventDefault();
@@ -14,12 +41,31 @@ const SignUp = () => {
     const photo = form.photo.value;
     const email = form.email.value;
     const password = form.password.value;
-    console.log({name, photo, email, password})
+
+    const hasUppercase = /[A-Z]/.test(password);
+    const hasLowercase = /[a-z]/.test(password);
+    const isValidLength = password.length >= 6;
+
+    if (!hasUppercase || !hasLowercase || !isValidLength) {
+        let message = 'Password must:';
+        if (!hasUppercase) message += '\n- include at least one uppercase letter';
+        if (!hasLowercase) message += '\n- include at least one lowercase letter';
+        if (!isValidLength) message += '\n- be at least 6 characters long';
+    
+        
+        Swal.fire({
+            icon: 'error',
+            title: 'Weak Password',
+            text: message,
+        });
+        return;
+    }
+
     createUser(email, password)
     .then((result) => {
       const user = result.user
       setUser(user)
-      // console.log(user)
+      navigate("/")
     })
     .catch((error) => {
     const errorCode = error.code;
@@ -33,6 +79,11 @@ const SignUp = () => {
     <div className="card w-full max-w-sm shrink-0 shadow-2xl p-5">
       <h1 className='text-center font-semibold text-2xl'>Sign Up Your Account</h1>
       <form onSubmit={handleSignUp} className="card-body">
+
+        <button onClick={handleGoogle} className="btn bg-white text-black border-[#e5e5e5]">
+          <span className='text-blue-500'><FaGoogle /> </span>  Register with Google
+        </button>
+
         <fieldset className="fieldset">
 
           <label className="label" style={{ color: "var(--text-color)" }}>Name</label>

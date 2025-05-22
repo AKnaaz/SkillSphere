@@ -1,17 +1,9 @@
-import React, { useEffect } from 'react';
 import errorImg from "../assets/error.jpg"
 import { Link } from 'react-router';
-import { Helmet } from 'react-helmet';
 
 const Error = () => {
-    useEffect(() => {
-              document.title = `AppStore - Error`;
-            }, []);
     return (
         <div className='py-28 px-10 w-1/3 mx-auto '>
-            <Helmet>
-                <title> - Error</title>
-            </Helmet>
             <div className="shadow-md py-5">
             <figure>
                 <img className='rounded-md shadow-lg'
