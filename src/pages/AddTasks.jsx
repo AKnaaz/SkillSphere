@@ -2,6 +2,7 @@ import { AuthContext } from '../provider/AuthProvider';
 import React, { use } from 'react';
 import { FaArrowLeftLong } from 'react-icons/fa6';
 import { Link } from 'react-router';
+import Swal from 'sweetalert2';
 
 const AddTasks = () => {
   const {user} = use(AuthContext);
@@ -12,6 +13,24 @@ const AddTasks = () => {
     const formData = new FormData(form);
     const addData = Object.fromEntries(formData.entries());
     console.log(addData)
+
+    fetch("http://localhost:3000/adds", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json"
+      },
+      body: JSON.stringify(addData)
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.insertedId) {
+          Swal.fire({
+          title: "Task Added Successfully",
+          icon: "success",
+          draggable: true
+        });
+      }
+    })
   }
 
     return (

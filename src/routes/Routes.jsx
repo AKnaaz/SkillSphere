@@ -30,6 +30,7 @@ const router = createBrowserRouter([
       },
       {
         path: "/browser",
+        loader: () => fetch("http://localhost:3000/adds"),
         Component: BrowseTasks
       },
       {
@@ -42,7 +43,11 @@ const router = createBrowserRouter([
       },
       {
         path: "/taskDetails",
-        Component: TasksDetails
+        element: (
+          <PrivateRoute>
+            <TasksDetails></TasksDetails>
+          </PrivateRoute>
+        )
       },
       {
         path: "/login",
