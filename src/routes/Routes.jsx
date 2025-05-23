@@ -42,10 +42,11 @@ const router = createBrowserRouter([
         )
       },
       {
-        path: "/taskDetails",
+        path: "/task/:id",
+        loader: ({ params }) => fetch(`http://localhost:3000/adds/${params.id}`),
         element: (
           <PrivateRoute>
-            <TasksDetails></TasksDetails>
+            <TasksDetails />
           </PrivateRoute>
         )
       },
