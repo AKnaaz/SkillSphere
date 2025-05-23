@@ -11,8 +11,8 @@ const FeaturedTasks = () => {
   }, []);
 
   return (
-    <div className="p-6">
-      <h2 className="text-2xl font-bold mb-4 text-center"> Featured Tasks</h2>
+    <div className="p-6 border-2 mt-8 border-purple-700 rounded-2xl">
+      <h2 className="text-2xl font-bold mb-4 text-center text-purple-700 "> Featured Tasks</h2>
       <div className="grid md:grid-cols-3 gap-4">
         {featuredTasks.map(task => (
           <FeaturedCard key={task._id} task={task} />
