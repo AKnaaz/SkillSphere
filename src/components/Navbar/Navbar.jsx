@@ -83,7 +83,7 @@ const Navbar = () => {
 
         <div className="relative group mr-2">
       <img
-        className="w-10 h-10 rounded-full cursor-pointer"
+        className="w-10 h-10 rounded-full cursor-pointer bg-purple-700"
         src={user.photoURL || ""}
         alt="User"
       />
