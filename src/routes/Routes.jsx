@@ -9,6 +9,7 @@ import TasksDetails from "../pages/TasksDetails";
 import Login from "../pages/Login";
 import SignUp from "../pages/SignUp";
 import PrivateRoute from "../provider/PrivateRoute";
+import Update from "../pages/Update";
 
 const router = createBrowserRouter([
   {
@@ -46,7 +47,16 @@ const router = createBrowserRouter([
         loader: ({ params }) => fetch(`http://localhost:3000/adds/${params.id}`),
         element: (
           <PrivateRoute>
-            <TasksDetails />
+            <TasksDetails></TasksDetails>
+          </PrivateRoute>
+        )
+      },
+      {
+        path: "/update/:id",
+        loader: ({params}) => fetch(`http://localhost:3000/adds/${params.id}`),
+        element: (
+          <PrivateRoute>
+            <Update></Update>
           </PrivateRoute>
         )
       },

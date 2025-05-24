@@ -42,7 +42,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="navbar shadow-sm" 
+    <div className="navbar shadow-sm border-b-2" 
     style={{ backgroundColor: 'var(--bg-color)', color: 'var(--text-color)' }}
     >
   <div className="navbar-start">
@@ -74,7 +74,7 @@ const Navbar = () => {
     <div className="navbar-end">
         
     <button onClick={toggleTheme} className='mr-3'>
-      {darkMode ? <MdOutlineWbSunny size={25}/> : <IoMoonOutline size={25}/>}
+      {darkMode ? <MdOutlineWbSunny className='text-purple-700' size={25}/> : <IoMoonOutline className='text-purple-700' size={25}/>}
     </button>
 
     {
