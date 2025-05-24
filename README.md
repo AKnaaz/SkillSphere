@@ -1,19 +1,19 @@
-# SkillSphere - Client Side
+# SkillSphere - Server Side
 
-## 🌐 Live Website
+## 🌐 Live Server (API Base URL)
 
-👉
+👉 &#x20;
 
-## ✨ Features
+## ⚙️ Features
 
-* 🔐 **Firebase Authentication**: Sign up and login functionality with secure route protection.
-* 📝 **Task Posting**: Users can create, update, and delete their own tasks with ease.
-* 📊 **Dynamic Dashboard**: Personalized task management dashboard for viewing posted tasks.
-* 💬 **Bid System**: View bids placed by others on tasks, and manage them efficiently.
-* 📱 **Responsive Design**: Fully responsive layout that looks great on both mobile and desktop.
+* 🔗 **RESTful API Endpoints**: Robust Express.js server handling routes for tasks, users, and bids.
+* 🛡️ **JWT Authentication**: Secure token-based login system protecting sensitive routes.
+* 📦 **MongoDB Integration**: Seamless connection with MongoDB for persistent data storage.
+* 🧹 **Full CRUD Support**: Users can create, read, update, and delete tasks and manage bids.
+* 🚀 **Middleware & CORS**: Configured for smooth interaction with frontend and third-party services.
 
 ---
 
-📁 This repository contains only the **frontend** (React) code of the  SkillSphere application.
+📁 This repository contains the **backend** code of the SkillSphere application.
 
-For any backend operations, please refer to the SkillSphere Server Repository (if applicable).
+For the user interface and frontend functionalities, refer to the SkillSphere Client Repository ➡️ [SkillSphere Client](#)&#x20;
