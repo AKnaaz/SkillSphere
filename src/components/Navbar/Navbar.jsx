@@ -103,9 +103,6 @@ const Navbar = () => {
   )
 }
     </div>
-
-
- 
 </div>
   );
 };
