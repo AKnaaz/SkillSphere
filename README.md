@@ -2,7 +2,8 @@
 
 ## 🌐 Live Server (API Base URL)
 
-👉 &#x20;
+👉 https://scintillating-malabi-5ff220.netlify.app
+&#x20;
 
 ## ⚙️ Features
 
