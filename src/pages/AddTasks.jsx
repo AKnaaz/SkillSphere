@@ -14,7 +14,7 @@ const AddTasks = () => {
     const addData = Object.fromEntries(formData.entries());
     console.log(addData)
 
-    fetch("http://localhost:3000/adds", {
+    fetch("https://assignment-ten-server-khaki.vercel.app/adds", {
       method: "POST",
       headers: {
         "content-type": "application/json"

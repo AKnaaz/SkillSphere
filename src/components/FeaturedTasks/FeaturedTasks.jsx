@@ -5,7 +5,7 @@ const FeaturedTasks = () => {
   const [featuredTasks, setFeaturedTasks] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:3000/featured')
+    fetch('https://assignment-ten-server-khaki.vercel.app/featured')
       .then(res => res.json())
       .then(data => setFeaturedTasks(data));
   }, []);

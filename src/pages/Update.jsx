@@ -15,7 +15,7 @@ const Update = () => {
     const updateTask = Object.fromEntries(formData.entries());
     console.log(updateTask) 
 
-    fetch(`http://localhost:3000/adds/${_id}`,{
+    fetch(`https://assignment-ten-server-khaki.vercel.app/adds/${_id}`,{
       method: "PUT",
       headers: {
         "content-type": "application/json"

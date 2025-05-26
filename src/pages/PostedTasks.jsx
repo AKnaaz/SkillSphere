@@ -11,7 +11,7 @@ const PostedTasks = () => {
 
   useEffect(() => {
     if (!userEmail) return;
-    fetch(`http://localhost:3000/myadds?email=${userEmail}`)
+    fetch(`https://assignment-ten-server-khaki.vercel.app/myadds?email=${userEmail}`)
       .then(res => res.json())
       .then(data => setTasks(data));
   }, [userEmail]);
@@ -33,7 +33,7 @@ const PostedTasks = () => {
       confirmButtonText: "Yes, delete it!"
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:3000/adds/${_id}`, {
+        fetch(`https://assignment-ten-server-khaki.vercel.app/adds/${_id}`, {
           method: "DELETE"
         })
           .then(res => res.json())
