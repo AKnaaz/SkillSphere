@@ -6,7 +6,7 @@ const Loading = () => {
 
     if (navigation.state === 'loading') {
         return (
-            <div className='py-28'>
+            <div className='py-28 px-20'>
                 <span className="loading loading-spinner text-secondary"></span>
             </div>
         );
